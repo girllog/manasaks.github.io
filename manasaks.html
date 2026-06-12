@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manasa Ksheera Sagara - Business Analyst | ServiceNow Specialist</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 100px 20px 80px;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        .hero .tagline {
+            font-size: 1.3rem;
+            color: #87ceeb;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+        .hero .location {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+        .download-cv-btn {
+            display: inline-block;
+            background-color: #87ceeb;
+            color: #1e3a8a;
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(135, 206, 235, 0.4);
+            text-decoration: none;
+            margin-top: 10px;
+        }
+        .download-cv-btn:hover {
+            background-color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(135, 206, 235, 0.6);
+        }
+        /* Section Styling */
+        section {
+            padding: 60px 20px;
+        }
+        section:nth-child(even) {
+            background-color: white;
+        }
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            color: #1e3a8a;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: #87ceeb;
+            border-radius: 2px;
+        }
+        /* About Section */
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: center;
+            color: #555;
+        }
+        /* Experience Section */
+        .experience-item {
+            max-width: 1000px;
+            margin: 0 auto 40px;
+            padding: 30px;
+            background: white;
+            border-left: 4px solid #87ceeb;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            border-radius: 8px;
+        }
+        .experience-item h3 {
+            color: #1e3a8a;
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        .experience-item .company {
+            color: #87ceeb;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        .experience-item .date {
+            color: #888;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+        .experience-item ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .experience-item ul li {
+            padding-left: 25px;
+            margin-bottom: 10px;
+            position: relative;
+            color: #555;
+        }
+        .experience-item ul li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: #87ceeb;
+            font-size: 1.2rem;
+        }
+        /* Skills Section */
+        .skills-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+        .skill-tag {
+            background-color: #87ceeb;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 2px 5px rgba(135, 206, 235, 0.3);
+        }
+        .skill-tag:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(135, 206, 235, 0.5);
+        }
+        /* Projects/Certifications Section */
+        .projects-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .project-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 3px solid #87ceeb;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+        }
+        .project-card h3 {
+            color: #1e3a8a;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        .project-card p {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+        .project-link {
+            color: #87ceeb;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        .project-link:hover {
+            color: #1e3a8a;
+        }
+                /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+        }
+        .contact h2 {
+            color: white;
+        }
+        .contact h2::after {
+            background-color: #87ceeb;
+        }
+        .contact-content {
+            max-width: 800px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+        .contact-item {
+            padding: 20px;
+        }
+        .contact-item h3 {
+            color: #87ceeb;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        .contact-item a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+        .contact-item a:hover {
+            color: #87ceeb;
+        }
+        /* Footer */
+        footer {
+            background-color: #1e3a8a;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero .tagline {
+                font-size: 1.1rem;
+            }
+            h2 {
+                font-size: 1.8rem;
+            }
+            .experience-item {
+                padding: 20px;
+            }
+            .skills-container {
+                gap: 10px;
+            }
+            .skill-tag {
+                padding: 8px 15px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>MANASA KSHEERA SAGARA</h1>
+            <p class="tagline">Business Analyst | ServiceNow Specialist | AI-Enabled ServiceNow Professional</p>
+            <p class="location">📍 Bangalore, India</p>
+            <button class="download-cv-btn" onclick="downloadCV()">📄 Download My CV</button>
+        </div>
+    </section>
+    <!-- About Me Section -->
+    <section id="about">
+        <div class="container">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <p>Business Analyst and ServiceNow Specialist with <strong>13 years of overall IT experience</strong>, including <strong>10 years of expertise in ServiceNow implementation</strong> across Media, Hospitality, Manufacturing, Life Sciences, and Retail. Proven track record leading end-to-end programs for enterprise clients including <strong>Warner Bros, Booking.com, Northeastern University, and Mattel</strong>. Skilled in Agile delivery, stakeholder management, complex integrations, and leveraging AI tools including <strong>Now Assist and AI Search</strong> to improve delivery efficiency and user experience.</p>
+            </div>
+        </div>
+    </section>
+    <!-- Work Experience Section -->
+    <section id="experience">
+        <div class="container">
+            <h2>Work Experience</h2>
+            <div class="experience-item">
+                <h3>ServiceNow Business Analyst</h3>
+                <p class="company">Current Role</p>
+                <p class="date">Mar 2025 – Present</p>
+                <ul>
+                    <li>Drove end-to-end requirements lifecycle for a large-scale ServiceNow implementation, authoring 100+ Jira user stories with detailed acceptance criteria that improved requirement clarity by 30–35%</li>
+                    <li>Owned and groomed a backlog of 80+ stories per sprint, facilitating all Agile ceremonies and sustaining delivery velocity across a complex, multi-stakeholder program</li>
+                    <li>Architected ServiceNow AI Search configuration end-to-end — designing synonym libraries, relevance boosting rules, and faceted filters — enabling self-service knowledge discovery and reducing tier-1 ticket volume</li>
+                    <li>Defined and implemented search tuning strategies that measurably improved result accuracy, increasing knowledge base adoption and deflecting repeat incidents from the support queue</li>
+                </ul>
+            </div>
+            <div class="experience-item">
+                <h3>ServiceNow ATF Tester</h3>
+                <p class="company">Quality Assurance Role</p>
+                <p class="date">Apr 2024 – Nov 2024</p>
+                <ul>
+                    <li>Built and executed a suite of 50 ATF test cases covering end-to-end ServiceNow workflows, catching ~25 defects before production and significantly reducing post-release incident volume</li>
+                    <li>Replaced manual regression testing with automated ATF scripts, cutting regression cycle time by an estimated 40–50% and enabling faster, more confident release cadences</li>
+                    <li>Validated end-to-end workflow integrity across ServiceNow modules, establishing repeatable quality gates that protected release stability</li>
+                </ul>
+            </div>
+            <div class="experience-item">
+                <h3>ServiceNow Developer / Consultant / Team Lead</h3>
+                <p class="company">Booking.com Project</p>
+                <p class="date">Jun 2022 – Mar 2023</p>
+                <ul>
+                    <li>Led a 7-member team through end-to-end ServiceNow HRSM implementation for Booking.com, delivering HR portal, case management, knowledge management, and Workday integration on schedule</li>
+                    <li>Owned full technical delivery lifecycle — from solution design and development to deployment and production support — ensuring zero critical post-go-live defects through rigorous governance</li>
+                    <li>Served as primary technical liaison to client stakeholders, translating complex business requirements into actionable implementation plans</li>
+                </ul>
+            </div>
+            <div class="experience-item">
+                <h3>Senior Associate – ServiceNow Developer</h3>
+                <p class="company">Cognizant</p>
+                <p class="date">Sep 2015 – Jan 2021</p>
+                <ul>
+                    <li>Delivered 4 end-to-end ServiceNow implementations across ITSM, HRSD, and CSM for enterprise clients including Warner Bros, Northeastern University, Mattel, and Lexis Nexis</li>
+                    <li>Engineered complex integrations connecting ServiceNow to Workday, XMatters, Rubrik, Banner, Sunapsis, Five9, and PAM via REST/SOAP APIs and MID Server</li>
+                    <li>Designed and delivered a custom Role Matrix feature for the HRSD module and implemented AES/CBC encryption for sensitive HR and CSM data — recognized with company-wide "Beyond and Above" awards</li>
+                    <li>Led ServiceNow Orchestration implementation at Mattel, automating employee onboarding by integrating PeopleSoft data with Active Directory and Outlook 365 provisioning</li>
+                    <li>Mentored 6 junior developers in ServiceNow best practices, scripting standards, and SDLC processes</li>
+                </ul>
+            </div>
+            <div class="experience-item">
+                <h3>Software Engineer – ServiceNow Developer</h3>
+                <p class="company">iGate Patni</p>
+                <p class="date">Jun 2012 – Sep 2015</p>
+                <ul>
+                    <li>Built foundational ServiceNow expertise delivering ITSM implementations for GE Corporate and Univision, configuring Change, Incident, Asset, and Service Catalog modules</li>
+                                        <li>Automated IT Asset Management lifecycle (PC allocation, return, move, and recovery) for GE's End User Services platform, reducing manual IT coordination effort</li>
+                    <li>Managed data migrations, update set deployments, and cross-instance promotions (Dev → Stage → QA → Production)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <h2>Skills</h2>
+            <div class="skills-container">
+                <span class="skill-tag">ServiceNow ITSM</span>
+                <span class="skill-tag">ServiceNow HRSD</span>
+                <span class="skill-tag">ServiceNow CSM</span>
+                <span class="skill-tag">Now Assist (GenAI)</span>
+                <span class="skill-tag">AI Search</span>
+                <span class="skill-tag">Agent/Agentic Skills</span>
+                <span class="skill-tag">Orchestration</span>
+                <span class="skill-tag">CMDB</span>
+                <span class="skill-tag">Discovery & Event Management</span>
+                <span class="skill-tag">REST APIs</span>
+                <span class="skill-tag">SOAP APIs</span>
+                <span class="skill-tag">MID Server</span>
+                <span class="skill-tag">Requirements Gathering</span>
+                <span class="skill-tag">UAT</span>
+                <span class="skill-tag">Agile/Scrum</span>
+                <span class="skill-tag">Stakeholder Management</span>
+                <span class="skill-tag">User Story Authoring</span>
+                <span class="skill-tag">Backlog Management</span>
+                <span class="skill-tag">JavaScript</span>
+                <span class="skill-tag">JSON</span>
+                <span class="skill-tag">Jelly/Glide Scripting</span>
+                <span class="skill-tag">HTML</span>
+                <span class="skill-tag">XML</span>
+                <span class="skill-tag">Java</span>
+                <span class="skill-tag">SQL</span>
+                <span class="skill-tag">Jira</span>
+                <span class="skill-tag">Copilot</span>
+                <span class="skill-tag">IBM ICA</span>
+                <span class="skill-tag">Figma</span>
+                <span class="skill-tag">Power BI</span>
+                <span class="skill-tag">Tableau</span>
+            </div>
+        </div>
+    </section>
+    <!-- Projects/Certifications Section -->
+    <section id="projects">
+        <div class="container">
+            <h2>Certifications & Key Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>🏆 ServiceNow CSA</h3>
+                    <p>ServiceNow Certified System Administrator</p>
+                    <p class="project-link">Certified 2020</p>
+                </div>
+                <div class="project-card">
+                    <h3>🏆 ServiceNow CAD</h3>
+                    <p>ServiceNow Certified Application Developer</p>
+                    <p class="project-link">Certified 2020</p>
+                </div>
+                <div class="project-card">
+                    <h3>🏆 HRSD Specialist</h3>
+                    <p>Certified Implementation Specialist – HRSD</p>
+                    <p class="project-link">Certified 2021</p>
+                </div>
+                <div class="project-card">
+                    <h3>🏆 Discovery & APM</h3>
+                    <p>Certified Implementation Specialist – Discovery & Application Portfolio Management</p>
+                    <p class="project-link">Certified 2021</p>
+                </div>
+                <div class="project-card">
+                    <h3>🏆 Azure Data Fundamentals</h3>
+                    <p>Microsoft Certified: Azure Data Fundamentals</p>
+                    <p class="project-link">Microsoft Certification</p>
+                </div>
+                <div class="project-card">
+                    <h3>🎬 Warner Bros Implementation</h3>
+                    <p>End-to-end ITSM & CSM implementation for major media enterprise with complex integration requirements</p>
+                    <p class="project-link">Media Industry</p>
+                </div>
+                <div class="project-card">
+                    <h3>🏨 Booking.com HRSM</h3>
+                    <p>Led 7-member team delivering HR Service Management with Workday integration for global hospitality leader</p>
+                    <p class="project-link">Hospitality Industry</p>
+                </div>
+                <div class="project-card">
+                    <h3>🎓 Northeastern University</h3>
+                    <p>HRSD implementation with Banner and Sunapsis integrations for higher education institution</p>
+                    <p class="project-link">Education Industry</p>
+                </div>
+                <div class="project-card">
+                    <h3>🧸 Mattel Orchestration</h3>
+                    <p>Automated employee onboarding with PeopleSoft, Active Directory, and Outlook 365 integration</p>
+                    <p class="project-link">Manufacturing Industry</p>
+                </div>
+                <div class="project-card">
+                    <h3>⚡ GE Corporate ITSM</h3>
+                    <p>Large-scale ITSM implementation with automated IT Asset Management lifecycle for global enterprise</p>
+                    <p class="project-link">Enterprise Industry</p>
+                </div>
+                <div class="project-card">
+                    <h3>📺 Univision ITSM</h3>
+                    <p>Change, Incident, Asset, and Service Catalog implementation for major media network</p>
+                    <p class="project-link">Media Industry</p>
+                </div>
+                <div class="project-card">
+                    <h3>🤖 AI Search Implementation</h3>
+                    <p>Architected ServiceNow AI Search with synonym libraries, relevance boosting, and faceted filters</p>
+                    <p class="project-link">Current Innovation</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <div class="contact-content">
+                <div class="contact-item">
+                    <h3>📧 Email</h3>
+                    <a href="mailto:ksmanasa@yahoo.co.in">ksmanasa@yahoo.co.in</a>
+                </div>
+                <div class="contact-item">
+                    <h3>📱 Phone</h3>
+                    <a href="tel:+918861251276">+91 8861251276</a>
+                </div>
+                <div class="contact-item">
+                    <h3>💼 LinkedIn</h3>
+                    <a href="https://www.linkedin.com/in/manasa-ksheera-sagara" target="_blank">Manasa Ksheera Sagara</a>
+                </div>
+                <div class="contact-item">
+                    <h3>📍 Location</h3>
+                    <p>Bangalore, India</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Manasa Ksheera Sagara. All rights reserved.</p>
+            <p>Business Analyst | ServiceNow Specialist | AI-Enabled ServiceNow Professional</p>
+        </div>
+    </footer>
+
+    <script>
+        function downloadCV() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            // Set font
+            doc.setFont("helvetica");
+            
+            // Header
+            doc.setFontSize(22);
+            doc.setTextColor(30, 58, 138);
+            doc.text("MANASA KSHEERA SAGARA", 105, 20, { align: "center" });
+            
+            doc.setFontSize(12);
+            doc.setTextColor(135, 206, 235);
+            doc.text("Business Analyst | ServiceNow Specialist | AI-Enabled ServiceNow Professional", 105, 28, { align: "center" });
+            
+            doc.setFontSize(10);
+            doc.setTextColor(100, 100, 100);
+            doc.text("Bangalore, India | ksmanasa@yahoo.co.in | +91 8861251276", 105, 35, { align: "center" });
+            
+            // About Me
+            let yPos = 45;
+            doc.setFontSize(14);
+            doc.setTextColor(30, 58, 138);
+            doc.text("ABOUT ME", 20, yPos);
+            
+            yPos += 7;
+            doc.setFontSize(10);
+            doc.setTextColor(80, 80, 80);
+            const aboutText = "Business Analyst and ServiceNow Specialist with 13 years of overall IT experience, including 10 years of expertise in ServiceNow implementation across Media, Hospitality, Manufacturing, Life Sciences, and Retail. Proven track record leading end-to-end programs for enterprise clients including Warner Bros, Booking.com, Northeastern University, and Mattel.";
+            const splitAbout = doc.splitTextToSize(aboutText, 170);
+            doc.text(splitAbout, 20, yPos);
+            
+            // Work Experience
+            yPos += splitAbout.length * 5 + 10;
+            doc.setFontSize(14);
+            doc.setTextColor(30, 58, 138);
+            doc.text("WORK EXPERIENCE", 20, yPos);
+            
+            // Experience 1
+            yPos += 7;
+            doc.setFontSize(11);
+            doc.setTextColor(30, 58, 138);
+            doc.text("ServiceNow Business Analyst", 20, yPos);
+            doc.setFontSize(9);
+            doc.setTextColor(135, 206, 235);
+            doc.text("Mar 2025 - Present", 150, yPos);
+            
+            yPos += 5;
+            doc.setFontSize(9);
+            doc.setTextColor(80, 80, 80);
+            const exp1 = [
+                "• Drove end-to-end requirements lifecycle, authoring 100+ Jira user stories",
+                "• Owned and groomed backlog of 80+ stories per sprint",
+                "• Architected ServiceNow AI Search configuration end-to-end"
+            ];
+            exp1.forEach(item => {
+                const split = doc.splitTextToSize(item, 170);
+                doc.text(split, 20, yPos);
+                yPos += split.length * 4;
+            });
+            
+            // Experience 2
+            yPos += 5;
+            doc.setFontSize(11);
+            doc.setTextColor(30, 58, 138);
+            doc.text("ServiceNow ATF Tester", 20, yPos);
+            doc.setFontSize(9);
+            doc.setTextColor(135, 206, 235);
+            doc.text("Apr 2024 - Nov 2024", 150, yPos);
+            
+            yPos += 5;
+            doc.setFontSize(9);
+            doc.setTextColor(80, 80, 80);
+            const exp2 = [
+                "• Built and executed 50 ATF test cases, catching ~25 defects before production",
+                "• Replaced manual regression testing with automated ATF scripts"
+            ];
+            exp2.forEach(item => {
+                const split = doc.splitTextToSize(item, 170);
+                doc.text(split, 20, yPos);
+                yPos += split.length * 4;
+            });
+            
+            // Add new page
+            doc.addPage();
+            yPos = 20;
+            
+            // Experience 3
+            doc.setFontSize(11);
+            doc.setTextColor(30, 58, 138);
+            doc.text("ServiceNow Developer / Consultant / Team Lead - Booking.com", 20, yPos);
+            doc.setFontSize(9);
+            doc.setTextColor(135, 206, 235);
+            doc.text("Jun 2022 - Mar 2023", 150, yPos);
+            
+            yPos += 5;
+            doc.setFontSize(9);
+            doc.setTextColor(80, 80, 80);
+            const exp3 = [
+                "• Led 7-member team through end-to-end ServiceNow HRSM implementation",
+                "• Owned full technical delivery lifecycle with zero critical post-go-live defects"
+            ];
+            exp3.forEach(item => {
+                const split = doc.splitTextToSize(item, 170);
+                doc.text(split, 20, yPos);
+                yPos += split.length * 4;
+            });
+            
+            // Experience 4
+            yPos += 5;
+            doc.setFontSize(11);
+            doc.setTextColor(30, 58, 138);
+            doc.text("Senior Associate - ServiceNow Developer, Cognizant", 20, yPos);
+            doc.setFontSize(9);
+            doc.setTextColor(135, 206, 235);
+            doc.text("Sep 2015 - Jan 2021", 150, yPos);
+            
+            yPos += 5;
+            doc.setFontSize(9);
+            doc.setTextColor(80, 80, 80);
+            const exp4 = [
+                "• Delivered 4 end-to-end ServiceNow implementations (ITSM, HRSD, CSM)",
+                "• Engineered complex integrations with Workday, XMatters, Rubrik, Banner",
+                "• Mentored 6 junior developers in ServiceNow best practices"
+            ];
+            exp4.forEach(item => {
+                const split = doc.splitTextToSize(item, 170);
+                doc.text(split, 20, yPos);
+                yPos += split.length * 4;
+            });
+            
+            // Skills
+            yPos += 8;
+            doc.setFontSize(14);
+            doc.setTextColor(30, 58, 138);
+            doc.text("SKILLS", 20, yPos);
+            
+            yPos += 7;
+            doc.setFontSize(9);
+            doc.setTextColor(80, 80, 80);
+            const skills = "ServiceNow ITSM, HRSD, CSM • Now Assist (GenAI) • AI Search • Orchestration • CMDB • REST/SOAP APIs • Requirements Gathering • Agile/Scrum • JavaScript • Java • SQL • Jira • Power BI • Tableau";
+            const splitSkills = doc.splitTextToSize(skills, 170);
+            doc.text(splitSkills, 20, yPos);
+            
+            // Certifications
+            yPos += splitSkills.length * 4 + 8;
+            doc.setFontSize(14);
+            doc.setTextColor(30, 58, 138);
+            doc.text("CERTIFICATIONS", 20, yPos);
+            
+            yPos += 7;
+            doc.setFontSize(9);
+            doc.setTextColor(80, 80, 80);
+            const certs = [
+                "• ServiceNow Certified System Administrator (CSA) - 2020",
+                "• ServiceNow Certified Application Developer (CAD) - 2020",
+                "• ServiceNow HRSD Implementation Specialist - 2021",
+                "• ServiceNow Discovery & APM Implementation Specialist - 2021",
+                "• Microsoft Azure Data Fundamentals"
+            ];
+            certs.forEach(cert => {
+                doc.text(cert, 20, yPos);
+                yPos += 5;
+            });
+            
+            // Key Projects
+            yPos += 8;
+            doc.setFontSize(14);
+            doc.setTextColor(30, 58, 138);
+            doc.text("KEY PROJECTS", 20, yPos);
+            
+            yPos += 7;
+            doc.setFontSize(9);
+            doc.setTextColor(80, 80, 80);
+            const projects = [
+                "• Warner Bros Implementation - End-to-end ITSM & CSM (Media Industry)",
+                "• Booking.com HRSM - Led 7-member team with Workday integration (Hospitality)",
+                "• Northeastern University - HRSD with Banner and Sunapsis integrations (Education)",
+                "• Mattel Orchestration - Automated employee onboarding (Manufacturing)",
+                "• GE Corporate ITSM - Large-scale implementation with IT Asset Management",
+                "• AI Search Implementation - Architected ServiceNow AI Search solution"
+            ];
+            projects.forEach(project => {
+                const split = doc.splitTextToSize(project, 170);
+                doc.text(split, 20, yPos);
+                yPos += split.length * 4 + 1;
+            });
+            
+            // Footer
+            doc.setFontSize(8);
+            doc.setTextColor(150, 150, 150);
+            doc.text("LinkedIn: linkedin.com/in/manasa-ksheera-sagara", 105, 285, { align: "center" });
+            
+            // Save the PDF
+            doc.save("Manasa_Ksheera_Sagara_CV.pdf");
+        }
+    </script>
+</body>
+</html>
